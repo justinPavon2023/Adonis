@@ -1,0 +1,43 @@
+﻿@{
+    ViewBag.Title = "Productos más vendidos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var datos = ViewBag.DatosGrafico;
+}
+
+<h2>Top de Productos Más Vendidos</h2>
+<canvas id="graficoProductos" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var datos = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(datos));
+
+    var nombres = datos.map(x => x.nombre);
+    var cantidades = datos.map(x => parseInt(x.cantidad)); // asegurar números enteros
+
+    var ctx = document.getElementById('graficoProductos').getContext('2d');
+    var chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: nombres,
+            datasets: [{
+                label: 'Cantidad Vendida',
+                data: cantidades,
+                backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Unidades'
+                    }
+                }
+            }
+        }
+    });
+</script>
